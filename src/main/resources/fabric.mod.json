@@ -33,7 +33,8 @@
 
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": "~${minecraft_version}"
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25"
   },
 
   "suggests": {
