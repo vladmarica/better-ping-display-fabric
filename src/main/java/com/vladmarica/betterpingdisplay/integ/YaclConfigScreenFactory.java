@@ -7,15 +7,14 @@ import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
 import dev.isxander.yacl3.api.controller.StringControllerBuilder;
-import dev.isxander.yacl3.gui.controllers.string.StringController;
-import net.minecraft.client.gui.screen.Screen;
-
+import dev.isxander.yacl3.gui.controllers.string.IStringController;
 import java.awt.Color;
 import java.io.IOException;
 import java.util.function.Predicate;
+import net.minecraft.client.gui.screens.Screen;
 
 import static com.vladmarica.betterpingdisplay.BetterPingDisplayMod.LOGGER;
-import static net.minecraft.text.Text.translatable;
+import static net.minecraft.network.chat.Component.translatable;
 
 public class YaclConfigScreenFactory implements ConfigScreenFactory<Screen> {
 
@@ -84,12 +83,17 @@ public class YaclConfigScreenFactory implements ConfigScreenFactory<Screen> {
                 .generateScreen(parent);
     }
 
-    private static class ValidatedStringController extends StringController {
-        private final Predicate<String> validator;
+    /** A plain text field that only accepts input passing {@code validator}. */
+    private record ValidatedStringController(Option<String> option, Predicate<String> validator)
+            implements IStringController<String> {
+        @Override
+        public String getString() {
+            return option.pendingValue();
+        }
 
-        public ValidatedStringController(Option<String> option, Predicate<String> validator) {
-            super(option);
-            this.validator = validator;
+        @Override
+        public void setFromString(String value) {
+            option.requestSet(value);
         }
 
         @Override

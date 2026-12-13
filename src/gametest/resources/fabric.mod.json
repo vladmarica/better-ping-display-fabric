@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "betterpingdisplay-test",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": { "fabric-client-gametest": ["com.vladmarica.betterpingdisplay.test.BetterPingDisplayClientTest"] }
+}

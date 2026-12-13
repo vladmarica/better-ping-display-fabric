@@ -32,12 +32,12 @@
   ],
 
   "depends": {
-    "fabricloader": ">=0.17",
-    "minecraft": "${minecraft_version}"
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~${minecraft_version}"
   },
 
   "suggests": {
-    "yet_another_config_lib_v3": ">=3.8.1+1.21.11-fabric"
+    "yet_another_config_lib_v3": ">=3.9.12+26.4-fabric"
   },
 
   "custom": {
