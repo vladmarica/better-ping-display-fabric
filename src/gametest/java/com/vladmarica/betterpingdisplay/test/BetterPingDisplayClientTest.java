@@ -24,6 +24,9 @@ public class BetterPingDisplayClientTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		check(Config.isValidFormat("%dms") && Config.isValidFormat("Ping: %d"), "valid ping formats are accepted");
+		check(!Config.isValidFormat("%d %d") && !Config.isValidFormat("%d%") && !Config.isValidFormat("ms"),
+				"ping formats that would throw while drawing the player list are rejected");
 		try (TestSingleplayerContext sp = context.worldBuilder().adjustSettings(s -> s.setAllowCommands(true)).create()) {
 			sp.getConnection().waitForChunksRender();
 			sp.getServer().runCommand("time set noon");

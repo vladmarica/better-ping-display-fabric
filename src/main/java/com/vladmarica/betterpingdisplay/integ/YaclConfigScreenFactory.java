@@ -50,7 +50,7 @@ public class YaclConfigScreenFactory implements ConfigScreenFactory<Screen> {
                         config::getTextFormatString,
                         config::setTextFormatString)
                 .controller(StringControllerBuilder::create)
-                .customController((o) -> new ValidatedStringController(o, (s) -> s.contains("%d")))
+                .customController((o) -> new ValidatedStringController(o, Config::isValidFormat))
                 .build();
 
         Option<Boolean> renderPingBarsOption = Option.<Boolean>createBuilder()
