@@ -1,79 +1,67 @@
 plugins {
-	id 'fabric-loom' version '1.14-SNAPSHOT'
+	id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
 	id 'maven-publish'
 }
 
 version = "${minecraft_version}-${project.mod_version}"
 group = project.maven_group
-minecraft_version = project.minecraft_version
 
 repositories {
-	maven { url = "https://maven.shedaniel.me/" }
-	maven { url = "https://maven.terraformersmc.com/releases/" }
-	maven {
-		name 'Xander Maven'
-		url 'https://maven.isxander.dev/releases'
-	}
+	mavenCentral()
+	maven { url = 'https://api.modrinth.com/maven' }
 }
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-	modImplementation("com.terraformersmc:modmenu:${project.modmenu_version}")
-	modImplementation "dev.isxander:yet-another-config-lib:${project.yacl_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+	implementation "maven.modrinth:modmenu:${project.modmenu_version}"
+	implementation "maven.modrinth:yacl:${project.yacl_version}"
 	testImplementation 'junit:junit:4.13'
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "betterpingdisplay-test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
 }
 
 processResources {
 	duplicatesStrategy = 'WARN'
+	inputs.property 'version', project.mod_version
+	inputs.property 'minecraft_version', project.minecraft_version
 
 	filesMatching("fabric.mod.json") {
 		expand "version": project.mod_version,
-				"minecraft_version": minecraft_version
+				"minecraft_version": project.minecraft_version
 	}
 }
 
 java {
-	sourceCompatibility = JavaVersion.VERSION_21
-	targetCompatibility = JavaVersion.VERSION_21
-}
-
-tasks.withType(JavaCompile) {
-	options.encoding = "UTF-8"
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 21
+	it.options.encoding = "UTF-8"
+	it.options.release = 25
 }
 
 jar {
 	from "LICENSE"
 }
 
-// configure the maven publication
 publishing {
 	publications {
 		mavenJava(MavenPublication) {
 			from components.java
 		}
 	}
-
-	// select the repositories you want to publish to
 	repositories {
-		// uncomment to publish to the local maven
-		// mavenLocal()
-	}
-}
-
-sourceSets {
-	main.java {
-		include 'com/vladmarica/betterpingdisplay/**/*'
-		exclude 'net/fabricmc/*'
-	}
-	test.java {
-		include 'com/vladmarica/betterpingdisplay/**/*'
 	}
 }
 

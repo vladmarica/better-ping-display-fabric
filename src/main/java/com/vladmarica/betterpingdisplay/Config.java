@@ -10,6 +10,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Serializable;
 import java.lang.reflect.Type;
+import java.util.IllegalFormatException;
 
 public class Config {
   private static final int DEFAULT_PING_TEXT_COLOR = 0xFFA0A0A0;
@@ -25,8 +26,21 @@ public class Config {
   private Config(ConfigData configData) {
     data = configData;
 
-    if (!data.pingTextFormatString.contains("%d")) {
+    if (!isValidFormat(data.pingTextFormatString)) {
       data.pingTextFormatString = DEFAULT_PING_TEXT_FORMAT;
+    }
+  }
+
+  /** True if the string formats one ping number, such as "%dms". "%d %d" and "%d%" are rejected. */
+  public static boolean isValidFormat(String format) {
+    if (format == null || !format.contains("%d")) {
+      return false;
+    }
+    try {
+      String.format(format, 0);
+      return true;
+    } catch (IllegalFormatException e) {
+      return false;
     }
   }
 
@@ -43,7 +57,7 @@ public class Config {
   }
 
   public void setTextFormatString(String textFormatString) {
-    data.pingTextFormatString = textFormatString;
+    data.pingTextFormatString = isValidFormat(textFormatString) ? textFormatString : DEFAULT_PING_TEXT_FORMAT;
   }
 
   public boolean shouldAutoColorPingText() {
