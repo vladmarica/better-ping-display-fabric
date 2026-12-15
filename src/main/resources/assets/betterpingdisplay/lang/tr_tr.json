@@ -1,0 +1,11 @@
+{
+  "betterpingdisplay.settings.title": "Better Ping Display Ayarları",
+  "betterpingdisplay.settings.autoColorPingText": "Gecikme Değerini Otomatik Renklendir",
+  "betterpingdisplay.settings.autoColorPingText.description": "Oyuncunun gecikme değerini gecikme süresine göre renklendirir. Örneğin, düşük gecikme yeşil, yüksek gecikme kırmızı gösterilir.",
+  "betterpingdisplay.settings.renderPingBars": "Bağlantı Çubuklarını Göster",
+  "betterpingdisplay.settings.renderPingBars.description": "Minecraft’ın kendi bağlantı çubuklarını da gösterir.",
+  "betterpingdisplay.settings.pingTextColor": "Gecikme Yazısının Rengi",
+  "betterpingdisplay.settings.pingTextColor.description": "Gecikme yazısının rengi. Yalnızca otomatik renklendirme kapalıyken kullanılır.",
+  "betterpingdisplay.settings.pingTextFormatString": "Gecikme Yazısının Biçimi",
+  "betterpingdisplay.settings.pingTextFormatString.description": "Gecikme yazısının görünümünü belirler. Metin %d içermeli; bu işaretin yerine güncel gecikme değeri yazılır."
+}
