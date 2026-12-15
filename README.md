@@ -35,6 +35,7 @@ This mod's config file is `betterpingdisplay.json`. It contains the following op
 * **1.19.x**
 * **1.20.x**
 * **1.21.x**
+* **26.4**
 
 ## Requirements
 * [Fabric](https://fabricmc.net/)
